@@ -1,0 +1,143 @@
+import React, { useState } from 'react';
+import { ShieldCheck, Zap, Activity, Camera, Calculator, Users, X, FileText } from 'lucide-react';
+import LeaseAgreement from './LeaseAgreement'; 
+import Tenants from './Tenants'; // <--- We added this!
+export default function App() {
+  const [strategy, setStrategy] = useState('Hybrid'); 
+  const [isLeaseOpen, setIsLeaseOpen] = useState(false); 
+  const [activeTab, setActiveTab] = useState('dashboard'); // <--- Controls which page we see!  const [isLeaseOpen, setIsLeaseOpen] = useState(false); // Controls the popup window
+
+  return (
+    <div style={styles.app}>
+      {/* Sidebar / Navigation */}
+      <nav style={styles.sidebar}>
+        <div style={styles.logo}>PRORAI<span style={{ color: '#00d1ff' }}>8</span></div>
+        <div style={styles.navLinks}>
+          <button style={styles.navItem}><Activity size={20}/> Dashboard</button>
+          <button style={styles.navItem}><Camera size={20}/> Vision-Inspect</button>
+          <button style={styles.navItem}><Calculator size={20}/> Prora-Engine</button>
+          <button style={styles.navItem}><Users size={20}/> Tenants</button>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <main style={styles.main}>
+        <header style={styles.topBar}>
+          <div>
+            <h2 style={{ margin: 0 }}>Portfolio Overview</h2>
+            <p style={{ color: '#666' }}>Fresno, CA Market • Real-time ROI Optimization</p>
+          </div>
+          <div style={styles.strategyToggle}>
+            <span style={{ marginRight: '10px', fontSize: '14px', fontWeight: 'bold' }}>Strategy:</span>
+            <select 
+              value={strategy} 
+              onChange={(e) => setStrategy(e.target.value)}
+              style={styles.select}
+            >
+              <option>Long-term (Zip)</option>
+              <option>Mid-term (Air)</option>
+              <option>Hybrid (8-Factor)</option>
+            </select>
+          </div>
+        </header>
+
+        {/* Feature Grid */}
+        <section style={styles.statsGrid}>
+          <div style={styles.card}>
+            <div style={styles.cardHeader}><Calculator color="#0070f3" /> <h3>Prora-Engine</h3></div>
+            <p>Automated Billing: <strong>Active</strong></p>
+            <div style={styles.badge}>Next Audit: 2:00 PM Today</div>
+          </div>
+
+          <div style={styles.card}>
+            <div style={styles.cardHeader}><Camera color="#00d1ff" /> <h3>Vision-Inspect</h3></div>
+            <p>Active Work Orders: <strong>2 Pending</strong></p>
+            <button style={styles.actionBtn}>Open AI Scanner</button>
+          </div>
+
+          <div style={styles.card}>
+            <div style={styles.cardHeader}><ShieldCheck color="#10b981" /> <h3>Zero-Draft AI</h3></div>
+            <p>Legal Compliance: <strong>Fresno County Ver 2.6</strong></p>
+            <p style={{ fontSize: '12px', marginBottom: '15px' }}>98% of inquiries resolved autonomously.</p>
+            {/* THIS BUTTON OPENS THE LEASE */}
+            <button style={styles.generateBtn} onClick={() => setIsLeaseOpen(true)}>
+              <FileText size={16} /> Generate Lease
+            </button>
+          </div>
+        </section>
+
+        {/* Property List Placeholder */}
+        <section style={styles.propertyTable}>
+          <h3>Active Assets</h3>
+          <div style={styles.tablePlaceholder}>
+            <p>Targeting Max ROI via Cloudflare Edge Computing...</p>
+          </div>
+        </section>
+
+        {/* LLC Footer */}
+        <footer style={{ marginTop: '50px', padding: '20px', borderTop: '1px solid #e2e8f0', textAlign: 'center', fontSize: '12px', color: '#94a3b8' }}>
+          <p>© 2026 PRORAI8. All rights reserved.</p>
+          <p>Prorai8 is a specialized brand of <strong>EC Rental Property Management LLC</strong>.</p>
+        </footer>
+      </main>
+
+      {/* THE MODERN POPUP WINDOW (DOCUMENT VIEWER) */}
+      {isLeaseOpen && (
+        <div style={styles.modalOverlay}>
+          <div style={styles.modalContainer}>
+            {/* Modern Header */}
+            <div style={styles.modalHeader}>
+              <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <ShieldCheck color="#10b981" /> Auto-Generated Legal Document
+              </h3>
+              <button style={styles.closeBtn} onClick={() => setIsLeaseOpen(false)}>
+                <X size={24} />
+              </button>
+            </div>
+            
+            {/* The 1985 Paper Document sitting inside the modern viewer */}
+            <div style={styles.modalBody}>
+              <LeaseAgreement />
+            </div>
+            
+            {/* Action Buttons */}
+            <div style={styles.modalFooter}>
+              <button style={styles.printBtn} onClick={() => window.print()}>Print PDF</button>
+              <button style={styles.sendBtn}>E-Sign & Send to Tenant</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const styles = {
+  app: { display: 'flex', height: '100vh', backgroundColor: '#f8fafc', fontFamily: 'Inter, system-ui' },
+  sidebar: { width: '240px', backgroundColor: '#0f172a', color: 'white', padding: '20px' },
+  logo: { fontSize: '24px', fontWeight: '800', marginBottom: '40px', letterSpacing: '2px' },
+  navLinks: { display: 'flex', flexDirection: 'column', gap: '15px' },
+  navItem: { background: 'transparent', border: 'none', color: '#94a3b8', textAlign: 'left', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '16px' },
+  main: { flex: 1, padding: '30px', overflowY: 'auto' },
+  topBar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' },
+  strategyToggle: { backgroundColor: 'white', padding: '10px 15px', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' },
+  select: { border: 'none', outline: 'none', fontWeight: 'bold', color: '#0070f3', cursor: 'pointer' },
+  statsGrid: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' },
+  card: { backgroundColor: 'white', padding: '20px', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)', display: 'flex', flexDirection: 'column' },
+  cardHeader: { display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' },
+  badge: { fontSize: '12px', backgroundColor: '#eff6ff', color: '#1e40af', padding: '4px 8px', borderRadius: '6px', display: 'inline-block', width: 'fit-content' },
+  actionBtn: { width: '100%', marginTop: 'auto', padding: '10px', backgroundColor: '#0f172a', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer' },
+  generateBtn: { width: '100%', marginTop: 'auto', padding: '10px', backgroundColor: '#10b981', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', fontWeight: 'bold' },
+  propertyTable: { marginTop: '30px', backgroundColor: 'white', padding: '20px', borderRadius: '16px' },
+  tablePlaceholder: { height: '200px', border: '2px dashed #e2e8f0', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' },
+  
+  /* Modal Styles */
+  modalOverlay: { position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(15, 23, 42, 0.7)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, backdropFilter: 'blur(4px)' },
+  modalContainer: { width: '90%', maxWidth: '900px', height: '85vh', backgroundColor: '#1e293b', borderRadius: '16px', display: 'flex', flexDirection: 'column', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)', overflow: 'hidden', border: '1px solid #334155' },
+  modalHeader: { padding: '20px', borderBottom: '1px solid #334155', display: 'flex', justifyContent: 'space-between', alignItems: 'center', color: 'white' },
+  closeBtn: { background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: '5px' },
+  modalBody: { flex: 1, overflowY: 'auto', padding: '20px', backgroundColor: '#94a3b8' }, // Darker background so the white paper pops
+  modalFooter: { padding: '20px', borderTop: '1px solid #334155', display: 'flex', justifyContent: 'flex-end', gap: '15px', backgroundColor: '#0f172a' },
+  printBtn: { padding: '10px 20px', backgroundColor: 'transparent', color: '#00d1ff', border: '1px solid #00d1ff', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' },
+  sendBtn: { padding: '10px 20px', backgroundColor: '#10b981', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }
+};
